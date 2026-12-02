@@ -1,238 +1,197 @@
-# RustLogin v0.0.2 — Native Antidetect Browser & Automation Suite
+<div align="center">
 
-**RustLogin** là bộ ứng dụng Desktop đa nền tảng (**Windows**, **macOS Apple Silicon**, **macOS Intel**, **Linux**) được viết hoàn toàn bằng **Rust** (`tokio` + `axum` + `rusqlite` WAL + `tokio-tungstenite` CDP gốc) kết hợp **Tauri v2** và **Vue 3 + VueFlow**.
+# RustLogin
 
-Mục tiêu thiết kế: hiệu năng cao, tiêu thụ RAM tối thiểu, tự động hóa trình duyệt qua **Chrome DevTools Protocol (CDP)** gốc không qua lớp Electron renderer, hỗ trợ đầy đủ **102 Workflow Blocks**, **Browser Synchronizer**, **Visual Element Picker**, **Local REST API v1 & v2**, và cơ chế **Auto-Update qua GitHub Releases** có kiểm tra **SHA-256**.
+### Trình duyệt Antidetect & Bộ tự động hóa Native — viết 100% bằng Rust
+
+**Quản lý hàng trăm hồ sơ trình duyệt độc lập, chống phát hiện vân tay, tự động hóa bằng workflow kéo-thả, đồng bộ nhiều cửa sổ — nhẹ, nhanh, chạy đa nền tảng.**
+
+[![Tải về](https://img.shields.io/badge/⬇_Tải_về-Releases-2563eb?style=for-the-badge)](https://github.com/vuisme/RustLogin-Releases/releases/latest)
+&nbsp;
+![Windows](https://img.shields.io/badge/Windows-x64_|_ARM64-0078D6?style=flat-square&logo=windows)
+![macOS](https://img.shields.io/badge/macOS-Apple_Silicon_|_Intel-000000?style=flat-square&logo=apple)
+![Linux](https://img.shields.io/badge/Linux-x64-FCC624?style=flat-square&logo=linux&logoColor=black)
+
+</div>
+
+---
+
+## RustLogin là gì?
+
+**RustLogin** là ứng dụng Desktop giúp bạn tạo và vận hành **nhiều hồ sơ trình duyệt hoàn toàn tách biệt** trên cùng một máy: mỗi hồ sơ có cookie, phiên đăng nhập, proxy và **vân tay (fingerprint) riêng biệt** như một thiết bị độc lập — phù hợp để quản lý nhiều tài khoản mạng xã hội, MMO, thương mại điện tử, tiếp thị liên kết và mọi công việc cần chạy song song nhiều danh tính mà không bị liên kết với nhau.
+
+Khác với các công cụ dựng trên Electron, RustLogin được viết **hoàn toàn bằng Rust** và điều khiển trình duyệt trực tiếp qua **Chrome DevTools Protocol (CDP) gốc**, nên **nhẹ RAM, khởi động nhanh và mở được nhiều hồ sơ cùng lúc** hơn đáng kể.
+
+---
+
+## Vì sao chọn RustLogin?
+
+| | |
+| :-- | :-- |
+| ⚡ **Hiệu năng Native** | Lõi Rust (`tokio` + `axum`), không gánh nặng Electron. Tiêu thụ RAM thấp, mở được nhiều hồ sơ song song. |
+| 🛡️ **Chống phát hiện thật sự** | Nhân Chromium antidetect riêng (RustChromium) vá fingerprint ở tầng C++ — không phải "ghi đè bằng JavaScript" dễ bị lật tẩy. |
+| 🧩 **Tương thích GemLogin** | Nhập thẳng hồ sơ, workflow (`.gemlogin`) và dùng được nhân Chromium của GemLogin. Chuyển qua RustLogin không mất dữ liệu. |
+| 🤖 **Tự động hóa không cần code** | Workflow Studio kéo-thả với 102 khối (block), chọn phần tử trực quan ngay trên trình duyệt. |
+| 🖥️ **Đa nền tảng** | Một sản phẩm cho Windows (x64 & ARM64), macOS (Apple Silicon & Intel) và Linux. |
+| 🔌 **Mở cho tích hợp** | Local REST API + chế độ headless để chạy trên VPS, và MCP Server để AI CLI điều khiển trực tiếp. |
+| 🔄 **Tự cập nhật an toàn** | Cập nhật trong app qua GitHub Releases, xác thực **SHA-256** trước khi cài. |
 
 ---
 
 ## Nền tảng hỗ trợ
 
-| Nền tảng | Kiến trúc | Target Rust / Tauri | Định dạng cài đặt | Key Auto-Update (`latest.json`) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Windows** | x64 | `x86_64-pc-windows-msvc` | `.exe` (NSIS) / `.msi` | `windows-x86_64` |
-| **Windows** | ARM64 (Snapdragon / Parallels) | `aarch64-pc-windows-msvc` | `.exe` (NSIS) / `.msi` | `windows-aarch64` |
-| **macOS** | Apple Silicon (M1–M4) | `aarch64-apple-darwin` | `.dmg` / `.app.tar.gz` | `darwin-aarch64` |
-| **macOS** | Intel | `x86_64-apple-darwin` | `.dmg` / `.app.tar.gz` | `darwin-x86_64` |
-| **Linux** | x64 | `x86_64-unknown-linux-gnu` | `.AppImage` / `.deb` | `linux-x86_64` |
+| Nền tảng | Kiến trúc | Định dạng cài đặt |
+| :--- | :--- | :--- |
+| **Windows** | x64 | `.exe` (NSIS) / `.msi` |
+| **Windows** | ARM64 (Snapdragon X, Surface ARM, Parallels) | `.exe` (NSIS) / `.msi` |
+| **macOS** | Apple Silicon (M1–M4) | `.dmg` |
+| **macOS** | Intel | `.dmg` |
+| **Linux** | x64 | `.AppImage` / `.deb` |
 
 ---
 
-## Tính năng cốt lõi
+## Tính năng chi tiết
 
-1. **Quản lý Hồ sơ & Antidetect Fingerprint Engine**:
-   - Tạo và cách ly từng Profile trình duyệt (`Data.mins` + `key.txt` + User Data Dir riêng biệt), giữ nguyên Cookie & Session đăng nhập.
-   - Hỗ trợ Proxy `HTTP / HTTPS / SOCKS4 / SOCKS5` có user/pass (`--mins-proxy-auth`), gắn tài khoản (`Resources`: `Username|Password|2Fa|Email|...`) và tự sinh mã **TOTP 2FA** (`generate-2fa`) khi chạy automation.
-   - Sắp xếp cửa sổ tự động theo **Grid Layout** (`SPI_GETWORKAREA` trên Windows, `Finder` desktop bounds trên macOS, `xrandr` trên Linux) và giới hạn số luồng mở đồng thời (`maxConcurrentProfiles`).
+### 1. Quản lý hồ sơ & chống phát hiện vân tay
+- Mỗi hồ sơ là một trình duyệt **độc lập hoàn toàn**: User Data Dir riêng, giữ nguyên cookie và phiên đăng nhập giữa các lần mở.
+- Hỗ trợ proxy **HTTP / HTTPS / SOCKS4 / SOCKS5 có user/pass**, tự xác thực proxy không cần nhập tay, kiểm tra 50 proxy song song.
+- Gắn tài khoản cho hồ sơ (username, password, email, 2FA...) và **tự sinh mã TOTP 2FA** khi chạy automation.
+- **Vân tay nhất quán & giống thật**: User-Agent, GPU/CPU/RAM, độ phân giải, timezone, ngôn ngữ, WebGL/WebGPU, font, pin, mạng, WebRTC... đều khớp nhau và theo IP thoát của proxy, tránh cảnh báo "cấu hình không đồng nhất".
+- Tự sắp xếp cửa sổ theo lưới (Grid) và giới hạn số hồ sơ mở đồng thời.
 
-2. **Visual Workflow Studio (102 Blocks) & Native CDP Engine**:
-   - Kéo thả trực quan trên **VueFlow** (`Light/Dark` canvas), hỗ trợ **Visual Element Picker** (chọn phần tử trực tiếp trên trình duyệt đang chạy) và **Verify Selector** (test CSS/XPath trước khi chạy).
-   - Thực thi qua WebSocket CDP gốc (`src/cdp.rs`), hỗ trợ multi-edge routing, điều kiện nhánh (`conditions`), vòng lặp (`while-loop`, `loop-data`, `loop-elements`), **JavaScript Sandbox** (`SetVariable`, `GetVariable`, `RefData`, `InsertData`, `DeleteData`, `ResetTimeout`, `Fetch`), HTTP Webhook, Excel/CSV/Google Sheets/Google Drive v3, OCR, Telegram, Hotmail/IMAP.
-   - Xuất/nhập kịch bản định dạng **`.rustlogin`** (hỗ trợ mã hóa bảo vệ AES), đồng thời hỗ trợ nhập ngược từ **`.json`** và **`.gemlogin`**.
+### 2. Nhân Chromium Antidetect (RustChromium)
+- Nhân Chromium được **vá chống phát hiện ở tầng C++** thay vì chèn script — khó bị website lật tẩy hơn hẳn.
+- Canvas: mỗi hồ sơ vẽ chữ với gamma/độ tương phản riêng (không chèn nhiễu pixel thô). Audio nhiễu nhẹ ngay tại nguồn tín hiệu.
+- TLS/JA4 giống hệt Chrome tiêu chuẩn; che dấu vết điều khiển tự động (CDP).
+- Dùng được cả nhân RustChromium lẫn nhân Chromium của GemLogin (chọn phiên bản ngay trong Cài đặt).
 
-3. **Browser Synchronizer & Batch Actions**:
-   - Đồng bộ thao tác chuột, cuộn trang, bàn phím từ cửa sổ **Master** sang nhiều **Slave**:
-     - **Windows**: Win32 Low-Level Hooks (`WH_MOUSE_LL` / `WH_KEYBOARD_LL`) + `PostMessageW` tới `Chrome_RenderWidgetHostHWND` & `Chrome_WidgetWin_1`.
-     - **macOS (Intel & Apple Silicon)**: `CoreGraphics` `CGEventTapCreate` + `CGEventPostToPid` (kiểm tra quyền Accessibility `AXIsProcessTrusted()`).
-     - **Linux**: X11 `xdotool` (Wayland chặn input xuyên cửa sổ; khuyến nghị dùng **Batch Actions CDP** hoạt động đồng nhất trên cả X11 lẫn Wayland).
+### 3. Visual Workflow Studio (102 Block)
+- Dựng kịch bản tự động bằng cách **kéo-thả trực quan**, không cần lập trình.
+- **Chọn phần tử trực tiếp** trên trình duyệt đang chạy (Pick Element) và **kiểm tra selector** (CSS/XPath) trước khi chạy.
+- Hỗ trợ điều kiện rẽ nhánh, vòng lặp, JavaScript sandbox, biến, HTTP/Webhook, Excel/CSV/Google Sheets/Drive, OCR, Telegram, đọc email IMAP/Hotmail...
+- Nhập/xuất kịch bản `.rustlogin` (có mã hóa AES), nhập ngược từ `.json` và `.gemlogin`.
+- Chạy workflow hàng loạt trên nhiều hồ sơ cùng lúc.
 
-4. **Local REST API (v1 & v2) & Headless Mode (`--standalone`)**:
-   - Lắng nghe mặc định tại `http://127.0.0.1:1010` (tự fallback sang `2010` nếu bận), tương thích gọi từ Python/Node/Go/curl.
-   - Chạy không cần giao diện bằng `--standalone --no-gui` để làm automation node trên VPS/server.
+### 4. Đồng bộ nhiều cửa sổ (Synchronizer) & thao tác hàng loạt
+- Thao tác trên **một cửa sổ Master → lặp lại đồng thời trên nhiều Slave**: di chuột, cuộn, gõ phím.
+- Hoạt động trên Windows, macOS và Linux; kèm chế độ **Batch Actions qua CDP** để mở URL / click / gõ text đồng loạt.
 
-5. **Auto-Update qua GitHub Releases**:
-   - Tự động kiểm tra `latest.json` từ GitHub Releases, đối chiếu semver, tải bộ cài đúng OS/kiến trúc, xác thực **SHA-256** trước khi mở trình cài đặt.
+### 5. Local REST API & chế độ Headless
+- Lắng nghe tại `http://127.0.0.1:1010`, gọi được từ Python / Node / Go / curl.
+- Chạy không cần giao diện (`--standalone --no-gui`) để làm node automation trên VPS/server.
+
+### 6. MCP Server cho AI CLI
+- Kết nối trực tiếp với các AI CLI (Claude Code, Codex, Gemini CLI, Cursor) qua MCP để điều khiển hồ sơ và dựng workflow, tiết kiệm token.
+- Có tài liệu đầy đủ các khối workflow để AI agent tự sinh kịch bản.
+
+### 7. Tự động cập nhật
+- Kiểm tra & tải bản mới ngay trong app từ GitHub Releases, **xác thực SHA-256** trước khi cài, chọn đúng bộ cài theo hệ điều hành/kiến trúc.
 
 ---
 
-## Hướng dẫn cài đặt
+## Bản quyền & gói sử dụng
 
-### Cách 1: Cài đặt từ GitHub Releases (Khuyên dùng)
+| | **Miễn phí** | **Bản quyền (Pro)** |
+| :-- | :-- | :-- |
+| Số hồ sơ mở được | Tối đa **5 hồ sơ** (tự chọn 5 hồ sơ nào được mở) | **Không giới hạn** |
+| Toàn bộ tính năng automation, workflow, sync, API | ✅ | ✅ |
+| Kích hoạt | — | Nhập key, **offline**, không cần server |
+| Thời hạn | Vĩnh viễn | **Vĩnh viễn**, buộc theo máy |
 
-Tải gói cài đặt tương ứng với máy từ trang **Releases** công khai: [`https://github.com/vuisme/RustLogin-Releases/releases`](https://github.com/vuisme/RustLogin-Releases/releases)
+> Kích hoạt trong **Cài đặt → Bản quyền**: sao chép **mã máy** gửi cho nhà cung cấp để nhận key, rồi dán key để mở khóa không giới hạn.
 
-- **Windows (x64 & ARM64)**:
-  - Máy x64 tải `RustLogin_0.0.2_x64-setup.exe` (hoặc `.msi`).
-  - Máy Windows ARM64 (Snapdragon X, Surface ARM, Parallels) tải bản `arm64-setup.exe` (native) hoặc chạy trực tiếp bản x64 qua Prism emulation.
-- **macOS (Apple Silicon `M1+` & Intel `x86_64`)**:
-  - Chọn đúng bản: `darwin-aarch64_*.dmg` cho Apple Silicon hoặc `darwin-x86_64_*.dmg` cho Intel.
-  - Kéo **RustLogin.app** vào thư mục **Applications**.
-  - Nếu macOS báo ứng dụng chưa ký Apple Developer (Gatekeeper), mở Terminal chạy:
-    ```bash
-    xattr -cr /Applications/RustLogin.app
-    ```
-  - Để dùng **Synchronizer** trên macOS, cấp quyền tại: `System Settings -> Privacy & Security -> Accessibility -> RustLogin`.
-- **Linux (x64)**:
-  - **Ubuntu / Debian (`.deb`)**:
-    ```bash
-    sudo dpkg -i rustlogin_*.deb
-    sudo apt-get install -f
-    ```
-  - **AppImage (mọi distro)**:
-    ```bash
-    chmod +x rustlogin_*.AppImage
-    ./rustlogin_*.AppImage
-    ```
-  - *(Tùy chọn)* Gói tiện ích bổ trợ trên Linux: `sudo apt install xdotool wl-clipboard xclip tesseract-ocr`.
+---
 
-### Cách 2: Build từ mã nguồn (From Source)
+## Cài đặt
 
-**Yêu cầu hệ thống:**
-- **Rust** (`stable` toolchain + `cargo`)
-- **Node.js** `20+` & `npm`
-- **Linux (Ubuntu/Debian)** cần thêm các thư viện Tauri v2:
+Tải bộ cài tương ứng với máy tại trang **[Releases](https://github.com/vuisme/RustLogin-Releases/releases/latest)**.
+
+### Windows
+- Máy x64: tải `RustLogin_*_x64-setup.exe` (hoặc `.msi`).
+- Máy ARM64 (Snapdragon X, Surface ARM, Parallels): tải bản `arm64-setup.exe`, hoặc chạy bản x64 qua emulation.
+
+### macOS
+- Chọn đúng bản: `darwin-aarch64_*.dmg` cho Apple Silicon, `darwin-x86_64_*.dmg` cho Intel.
+- Kéo **RustLogin.app** vào thư mục **Applications**.
+- Nếu macOS báo app chưa ký (Gatekeeper), mở Terminal chạy:
   ```bash
-  sudo apt-get update
-  sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
-    libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libgtk-3-dev patchelf
+  xattr -cr /Applications/RustLogin.app
   ```
+- Để dùng **Synchronizer**: cấp quyền tại `System Settings → Privacy & Security → Accessibility → RustLogin`.
 
-**Các bước build:**
+### Linux
+- Ubuntu/Debian (`.deb`):
+  ```bash
+  sudo dpkg -i rustlogin_*.deb && sudo apt-get install -f
+  ```
+- AppImage (mọi distro):
+  ```bash
+  chmod +x rustlogin_*.AppImage && ./rustlogin_*.AppImage
+  ```
+- Gói bổ trợ (tùy chọn): `sudo apt install xdotool wl-clipboard xclip tesseract-ocr`.
+
+---
+
+## Bắt đầu nhanh
+
+1. **Tải nhân trình duyệt**: vào **Cài đặt → Quản lý & Tải Nhân Trình Duyệt (Antidetect Cores)**.
+2. **Tạo hồ sơ**: **Hồ Sơ → + Tạo Hồ Sơ** → chọn nhân, gắn proxy, thêm tài khoản → **Mở**.
+3. **Tạo workflow**: **Quy Trình → Tạo mới** (hoặc nhập `.rustlogin` / `.json` / `.gemlogin`), dùng **Pick Element** để lấy selector, chạy thử rồi gán chạy hàng loạt.
+4. **Đồng bộ**: mở các hồ sơ → tab **Đồng Bộ** → chọn Master + Slave → **Bắt đầu**.
+
+Ví dụ gọi Local API:
 ```bash
-# 1. Build giao diện Vue 3 -> frontend/dist
-cd frontend
-npm ci
-npm run build
-cd ..
+# Mở hồ sơ ID 1
+curl -s http://127.0.0.1:1010/api/v2/profiles/start/1
 
-# 2. Chạy unit tests Rust (18 tests)
-cargo test
-
-# 3. Build binary release hoặc đóng gói bộ cài Tauri v2 (.exe/.dmg/.AppImage/.deb)
-cargo build --release
-npx --yes @tauri-apps/cli@2 build
-```
-
----
-
-## Hướng dẫn sử dụng sơ bộ
-
-1. **Chuẩn bị nhân trình duyệt (Browser Core)**:
-   - Mở **Cài Đặt -> Quản lý & Tải Nhân Trình Duyệt Chromium (Antidetect Cores)** để tải nhân Chromium, hoặc cài sẵn Google Chrome / Microsoft Edge / Chromium trên máy để RustLogin tự nhận diện fallback.
-2. **Tạo & chạy Hồ sơ (Profiles)**:
-   - Vào **Hồ Sơ (Profiles) -> + Tạo Hồ Sơ**, chọn nhân Chromium, gắn Proxy (nếu cần), thêm tài khoản (`Resources`) và bấm **Mở (Start)**.
-   - Trong **Cài Đặt**, có thể chỉnh **Giới hạn mở đồng thời (`maxConcurrentProfiles`)** và bật **Tự động xếp lưới cửa sổ**.
-3. **Tạo & chạy Workflow (`.rustlogin`)**:
-   - Vào **Quy Trình (Workflows) -> Tạo mới** hoặc **Nhập Workflow (`.rustlogin` / `.json` / `.gemlogin`)**.
-   - Trong **Workflow Studio**, dùng nút **Chọn phần tử trên trình duyệt (Pick Element)** để click lấy CSS/XPath trực tiếp từ tab đang mở, dùng **Kiểm tra Selector** để verify, rồi lưu hoặc **Xuất `.rustlogin`** (có tùy chọn mã hóa AES).
-   - Bấm **Chạy thử & Logs** hoặc gán Workflow chạy hàng loạt trên nhiều Profile.
-4. **Đồng bộ nhiều cửa sổ (Synchronizer)**:
-   - Mở các Profile cần thao tác -> vào tab **Đồng Bộ (Synchronizer)** -> chọn 1 **Master** + nhiều **Slave** -> bật **Bắt đầu Đồng bộ** (hoặc dùng **Batch Actions CDP** để mở URL / click / gõ text đồng loạt qua CDP).
-5. **Chạy chế độ CLI / Headless API Server**:
-   ```bash
-   # Mở Desktop GUI + Local API cổng 1010
-   rustlogin --port 1010
-
-   # Chạy Headless API Server (không mở cửa sổ UI) với thư mục dữ liệu riêng
-   rustlogin --standalone --no-gui --port 1010 --data-dir ./data
-   ```
-   **Ví dụ gọi Local API:**
-   ```bash
-   # Mở Profile ID 1
-   curl -s http://127.0.0.1:1010/api/v2/profiles/start/1
-
-   # Đóng Profile ID 1
-   curl -s http://127.0.0.1:1010/api/v2/profiles/close/1
-
-   # Chạy Workflow ID 5 trên Profile ID 1
-   curl -s -X POST http://127.0.0.1:1010/api/rustlogin/workflows/5/run \
-     -H "Content-Type: application/json" \
-     -d '{"profileIds":[1]}'
-   ```
-
----
-
-## Cách thức vận hành & Kiến trúc hệ thống
-
-```mermaid
-flowchart LR
-    UI["Tauri v2 Desktop UI (Vue 3 + VueFlow)"] -->|HTTP/WS 127.0.0.1:1010| API["Axum Local API Server (v1, v2, /api/rustlogin)"]
-    CLI["External Tools / curl / Scripts"] -->|HTTP REST| API
-    API --> DB["SQLite WAL (db.db, log.db, desktop_ext.db)"]
-    API --> BM["BrowserManager (Process, Proxy Auth, Data.mins, Grid Layout)"]
-    API --> WE["WorkflowEngine (102 Blocks, JS Sandbox, Retry/Fallback)"]
-    API --> SYNC["Synchronizer (Win32 Hook / macOS CGEventTap / CDP Batch)"]
-    BM -->|Launch + DevTools Port| CHROME["Chromium / Antidetect Core"]
-    WE -->|WebSocket CDP| CHROME
-    SYNC -->|Input / CDP| CHROME
-```
-
-### Quy tắc lưu trữ dữ liệu (`data_dir`) theo hệ điều hành
-Khi không truyền `--data-dir`, `resolve_default_data_dir()` (`src/platform.rs`) chọn theo thứ tự:
-1. `./data` trong thư mục hiện tại (nếu tồn tại).
-2. `<thư mục chứa binary>/data` (chế độ portable, nếu tồn tại).
-3. Thư mục dữ liệu chuẩn của từng hệ điều hành:
-   - **Windows**: `%APPDATA%\RustLogin\data`
-   - **macOS**: `~/Library/Application Support/RustLogin/data`
-   - **Linux**: `$XDG_DATA_HOME/rustlogin/data` (hoặc `~/.local/share/rustlogin/data`)
-
-Bên trong `data_dir` gồm: `db.db` (hồ sơ, workflows, nhóm, tài khoản), `log.db` (lịch sử thực thi), `desktop_ext.db` (cài đặt app, lịch trình, biến toàn cục, cấu hình auto-update), `browser/` (nhân Chromium đã tải), và `profiles/` (User Data Dir).
-
----
-
-## Cơ chế Auto-Update qua GitHub Releases
-
-RustLogin tích hợp sẵn kênh cập nhật kéo trực tiếp từ **GitHub Releases** thông qua file manifest `latest.json` và kiểm tra toàn vẹn bằng **SHA-256**.
-
-### 1. Luồng CI/CD tự động build & phát hành (`.github/workflows/release.yml`)
-Mỗi khi push tag dạng `v*` (ví dụ `v0.0.2`) hoặc chạy `workflow_dispatch`:
-1. GitHub Actions build song song **5 targets**:
-   - `windows-latest` -> `x86_64-pc-windows-msvc` (`.exe` / `.msi`)
-   - `windows-latest` (ARM64) -> `aarch64-pc-windows-msvc` (`.exe` / `.msi`)
-   - `macos-latest` -> `aarch64-apple-darwin` (`.dmg` / `.tar.gz`)
-   - `macos-latest` -> `x86_64-apple-darwin` (`.dmg` / `.tar.gz`)
-   - `ubuntu-22.04` -> `x86_64-unknown-linux-gnu` (`.AppImage` / `.deb`)
-2. Job `publish-release` gom toàn bộ installer, tính mã băm **SHA-256** cho từng nền tảng và tự sinh file **`latest.json`** theo cấu trúc:
-   ```json
-   {
-     "version": "0.0.2",
-     "tag": "v0.0.2",
-     "notes": "RustLogin v0.0.2 — Windows (x64/ARM64), macOS (Apple Silicon & Intel), and Linux release.",
-     "pub_date": "2026-11-30T00:00:00+00:00",
-     "platforms": {
-       "windows-x86_64": {
-         "url": "https://github.com/vuisme/RustLogin-Releases/releases/download/v0.0.2/RustLogin_0.0.2_x64-setup.exe",
-         "sha256": "<sha256-hex>",
-         "fileName": "RustLogin_0.0.2_x64-setup.exe"
-       },
-       "windows-aarch64": { "url": "...", "sha256": "...", "fileName": "..." },
-       "darwin-aarch64": { "url": "...", "sha256": "...", "fileName": "..." },
-       "darwin-x86_64": { "url": "...", "sha256": "...", "fileName": "..." },
-       "linux-x86_64": { "url": "...", "sha256": "...", "fileName": "..." }
-     }
-   }
-   ```
-3. Publish GitHub Release đính kèm toàn bộ installer + `latest.json`, sau đó tự động mirror sang repo công khai [`vuisme/RustLogin-Releases`](https://github.com/vuisme/RustLogin-Releases).
-
-### 2. Luồng kéo update trong ứng dụng (`src/api.rs`)
-1. Trong **Cài Đặt -> Cập Nhật Ứng Dụng (Auto-Update)**, mặc định trỏ tới `https://github.com/vuisme/RustLogin-Releases` (hoặc URL trực tiếp tới `latest.json`, lưu qua `POST /api/rustlogin/update/config`).
-2. Khi bấm **Kiểm tra cập nhật** (`POST /api/rustlogin/update/check`), RustLogin tự tải `<repo>/releases/latest/download/latest.json`, so sánh `parse_semver_tuple(latest) > parse_semver_tuple(currentVersion)` và lấy đúng block cho `current_update_target()` (`windows-x86_64`, `darwin-aarch64`, `darwin-x86_64`, `linux-x86_64`).
-3. Khi bấm **Tải & Cài đặt** (`POST /api/rustlogin/update/install`), app tải bộ cài về thư mục tạm, đối chiếu **SHA-256** với `latest.json` (từ chối nếu sai hash), rồi tự mở bộ cài đặt phù hợp OS (`msiexec`/`.exe` trên Windows, `open` `.dmg` trên macOS, `chmod +x` + `xdg-open` trên Linux).
-
-### 3. Quy trình phát hành phiên bản mới (Dành cho Maintainer)
-```bash
-# 1. Nâng version đồng bộ tại 3 file:
-#    - Cargo.toml (version = "0.0.2")
-#    - tauri.conf.json ("version": "0.0.2")
-#    - frontend/package.json ("version": "0.0.2")
-
-# 2. Commit và push tag để kích hoạt GitHub Actions Release
-git add .
-git commit -m "chore: release v0.0.2"
-git tag v0.0.2
-git push origin main --tags
+# Chạy workflow ID 5 trên hồ sơ ID 1
+curl -s -X POST http://127.0.0.1:1010/api/rustlogin/workflows/5/run \
+  -H "Content-Type: application/json" -d '{"profileIds":[1]}'
 ```
 
 ---
 
 ## Lịch sử phiên bản (Changelog)
 
-### `v0.0.2` (2026-11-30)
-- **Fix đường dẫn Portable (`./data`)**: Chuyển `--user-data-dir`, `--rust-fp-config`, `--disable-extensions-except` và `--load-extension` sang đường dẫn tuyệt đối (`abs_path_str`) trong `src/browser_manager.rs`, khắc phục lỗi mở trình duyệt / lỗi nạp extension proxy `user:pass` khi chạy chế độ portable `./data` trên Windows/macOS/Linux.
-- **Nhân Antidetect RustChromium `159.0.8154.34`**: Đóng gói bản runtime gọn nhẹ (~214 MB) với Tier-1 C++ fingerprint patches (`0001-rust-fp-tier1.patch`) và phát hành qua kênh công khai `chromium-159`.
-- **Quản lý nhân & Migration độc lập**: Tách RustLogin độc lập khỏi GemLogin (hỏi xác nhận ở lần chạy đầu tiên nếu phát hiện dữ liệu GemLogin), thêm bộ chọn nhân Chromium tối giản (`+`) trong Settings.
-- **Tự động mirror Release công khai**: Workflow `.github/workflows/release.yml` tự động đồng bộ bộ cài + `latest.json` sang `vuisme/RustLogin-Releases`.
+### `v0.0.8`
+- **Bản quyền**: bản miễn phí tối đa 5 hồ sơ (tự chọn 5 hồ sơ được mở); nhập key để mở không giới hạn — kích hoạt offline, buộc theo máy, vĩnh viễn.
+- **Giao diện**: thanh thao tác hàng loạt cuộn ngang riêng; cột proxy bỏ tiền tố, hiện icon theo loại và bấm để copy; khóa chuột phải/DevTools ở bản phát hành.
 
-### `v0.0.1` (2026-11-29)
-- Phát hành bản đầu tiên (Windows x64/ARM64, macOS Apple Silicon/Intel, Linux x64).
-- Hỗ trợ Visual Workflow Studio (102 blocks), Native CDP Engine, Browser Synchronizer, Local REST API v1/v2, Headless CLI `--standalone`, và Auto-Update SHA-256.
+### `v0.0.7`
+- **macOS dùng được nhân GemLogin**: nhận diện, giải nén giữ quyền & symlink, gỡ cờ quarantine; chọn GemLogin 132–141 trong Cài đặt.
+- Cài đúng thư mục phiên bản (không còn cài nhầm), tự sửa thư mục nhân bị gắn sai phiên bản.
+- Không tự ý dùng Chrome của máy khi thiếu nhân (phải bật tùy chọn mới cho phép).
+- macOS ký ad-hoc: hết báo "ứng dụng bị hỏng".
+
+### `v0.0.6`
+- **MCP Server cho AI CLI** (Claude Code, Codex, Gemini CLI, Cursor): điều khiển hồ sơ, tạo/sửa/chạy workflow, kèm tài liệu đầy đủ các khối để AI tự dựng workflow; proxy CDP có xác thực cho agent ở máy khác.
+- **Engine workflow**: xử lý delay/khoảng ngẫu nhiên đúng chuẩn GemLogin, áp dụng cài đặt chung (delay/onError/timeout), sửa retry & fallback theo từng khối.
+
+### `v0.0.5`
+- **Nhân RustChromium 159**: tự xác thực proxy HTTP/HTTPS & SOCKS5; đồng bộ timezone/ngôn ngữ cho cả trang lẫn Worker; vá pin, mạng, storage, định vị, media, font, WebGL/WebGPU; canvas vẽ chữ theo gamma riêng; audio nhiễu tại nguồn; WebRTC theo IP proxy; TLS/JA4 giống Chrome thật.
+- **Bộ sinh vân tay**: UA/GPU/CPU/RAM/độ phân giải khớp nhau và giống thật; timezone/ngôn ngữ/định vị/WebRTC theo IP proxy; hồ sơ cũ giữ nguyên danh tính.
+- **Giao diện**: thanh tiêu đề tự vẽ; đóng xuống khay hệ thống có quick menu; khởi động cùng Windows; chỉ chạy một bản.
+
+### `v0.0.4`
+- Thư mục dữ liệu `~/.rustlogin` trên mọi hệ điều hành, tự chuyển dữ liệu từ bản cũ.
+- Quản lý extension theo từng hồ sơ (bật/tắt hàng loạt), sửa lỗi không nạp extension.
+- Form sửa hồ sơ đầy đủ như tạo mới, có xem trước vân tay & random vân tay.
+
+### `v0.0.3`
+- Giao diện mới (design token, header dính, skeleton, empty state).
+- Fingerprint RustChromium dùng chung dữ liệu với GemLogin để ra cùng kết quả.
+
+### `v0.0.2`
+- Nhân Antidetect RustChromium `159.0.8154.34`, bản runtime gọn nhẹ.
+- Tách RustLogin độc lập khỏi GemLogin, bộ chọn nhân Chromium trong Cài đặt.
+
+### `v0.0.1`
+- Bản phát hành đầu tiên: Visual Workflow Studio (102 block), Native CDP Engine, Browser Synchronizer, Local REST API v1/v2, Headless CLI, Auto-Update SHA-256.
+
+---
+
+<div align="center">
+
+**[⬇ Tải bản mới nhất](https://github.com/vuisme/RustLogin-Releases/releases/latest)**
+
+</div>
