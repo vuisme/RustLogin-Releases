@@ -156,6 +156,9 @@ curl -s -X POST http://127.0.0.1:1010/api/rustlogin/workflows/5/run \
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.0`
+- **Giữ đăng nhập Google trên nhân RustChromium**: sửa lỗi hồ sơ nhân 159 bị đăng xuất tài khoản Google mỗi lần mở lại — giờ đăng nhập một lần là dùng mãi, như các trang khác.
+
 ### `v0.0.9`
 - **"Theo IP" chuẩn trên mọi nhân**: timezone, ngôn ngữ và vị trí tự khớp theo IP proxy cho cả nhân GemLogin (trước chỉ RustChromium) — hết lệch múi giờ khi dùng proxy nước ngoài.
 - **Chọn múi giờ bằng danh sách**: form hồ sơ có selectbox timezone (kèm offset UTC), tránh gõ sai.
