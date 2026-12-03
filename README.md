@@ -156,6 +156,12 @@ curl -s -X POST http://127.0.0.1:1010/api/rustlogin/workflows/5/run \
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.1`
+- **Sao lưu & khôi phục hồ sơ**: xuất hồ sơ ra file `.rlbak` để chuyển sang máy khác, giữ nguyên đăng nhập, cookie, mật khẩu đã lưu và vân tay.
+- **Đổi nhân GemLogin sang RustChromium không bị đăng xuất**: nhân RustChromium nay đọc và lưu dữ liệu đăng nhập giống GemLogin; nhân tự cập nhật khi mở app.
+- **Cảnh báo khi đổi sang nhân cũ hơn** để tránh hỏng hồ sơ.
+- **Workflow builder**: khối mới thêm hiện đủ tuỳ chọn; kéo-thả khối vào canvas hoạt động.
+
 ### `v0.1.0`
 - **Giữ đăng nhập Google trên nhân RustChromium**: sửa lỗi hồ sơ nhân 159 bị đăng xuất tài khoản Google mỗi lần mở lại — giờ đăng nhập một lần là dùng mãi, như các trang khác.
 
