@@ -134,7 +134,10 @@ Tải bộ cài tương ứng với máy tại trang **[Releases](https://github
 
 ## Bắt đầu nhanh
 
-1. **Tải nhân trình duyệt**: vào **Cài đặt → Quản lý & Tải Nhân Trình Duyệt (Antidetect Cores)**.
+1. **Tải nhân trình duyệt (bắt buộc)**: vào **Cài đặt → Quản lý & Tải Nhân Trình Duyệt (Antidetect Cores)**, danh sách hiện theo nền tảng của máy:
+   - **Windows** → tải **`Chromium 159 (RustChromium)`** — nhân antidetect chính (khuyên dùng).
+   - **macOS** → tải **`Chromium 141 (GemLogin)`** — dùng trên Mac vì RustChromium chưa có bản macOS.
+   - Đợi cột trạng thái chuyển sang *Đã cài*. Có thể cài nhiều nhân và chọn nhân cho từng hồ sơ khi tạo/sửa.
 2. **Tạo hồ sơ**: **Hồ Sơ → + Tạo Hồ Sơ** → chọn nhân, gắn proxy, thêm tài khoản → **Mở**.
 3. **Tạo workflow**: **Quy Trình → Tạo mới** (hoặc nhập `.rustlogin` / `.json` / `.gemlogin`), dùng **Pick Element** để lấy selector, chạy thử rồi gán chạy hàng loạt.
 4. **Đồng bộ**: mở các hồ sơ → tab **Đồng Bộ** → chọn Master + Slave → **Bắt đầu**.
@@ -152,6 +155,11 @@ curl -s -X POST http://127.0.0.1:1010/api/rustlogin/workflows/5/run \
 ---
 
 ## Lịch sử phiên bản (Changelog)
+
+### `v0.0.9`
+- **"Theo IP" chuẩn trên mọi nhân**: timezone, ngôn ngữ và vị trí tự khớp theo IP proxy cho cả nhân GemLogin (trước chỉ RustChromium) — hết lệch múi giờ khi dùng proxy nước ngoài.
+- **Chọn múi giờ bằng danh sách**: form hồ sơ có selectbox timezone (kèm offset UTC), tránh gõ sai.
+- **Đa ngôn ngữ**: giao diện hỗ trợ Tiếng Việt / English / Français / 中文, đổi trong Cài đặt.
 
 ### `v0.0.8`
 - **Bản quyền**: bản miễn phí tối đa 5 hồ sơ (tự chọn 5 hồ sơ được mở); nhập key để mở không giới hạn — kích hoạt offline, buộc theo máy, vĩnh viễn.
