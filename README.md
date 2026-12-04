@@ -19,9 +19,9 @@
 ## Video giới thiệu
 
 <p align="center">
-  <a href="docs/media/rustlogin-demo.mp4"><img src="docs/media/rustlogin-demo.gif" width="270" alt="RustLogin demo"></a>
+  <a href="docs/media/rustlogin-demo.mp4?raw=true"><img src="docs/media/rustlogin-demo.gif" width="270" alt="RustLogin demo"></a>
   <br>
-  <sub>Bấm vào ảnh để xem video đầy đủ (42 giây, có âm thanh).</sub>
+  <sub>Bấm vào ảnh để tải video MP4 có âm thanh (42 giây, 4 MB).</sub>
 </p>
 
 ---
