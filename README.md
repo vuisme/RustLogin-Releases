@@ -16,6 +16,16 @@
 
 ---
 
+## Video giới thiệu
+
+<p align="center">
+  <a href="docs/media/rustlogin-demo.mp4"><img src="docs/media/rustlogin-demo.gif" width="270" alt="RustLogin demo"></a>
+  <br>
+  <sub>Bấm vào ảnh để xem video đầy đủ (42 giây, có âm thanh).</sub>
+</p>
+
+---
+
 ## RustLogin là gì?
 
 **RustLogin** là ứng dụng Desktop giúp bạn tạo và vận hành **nhiều hồ sơ trình duyệt hoàn toàn tách biệt** trên cùng một máy: mỗi hồ sơ có cookie, phiên đăng nhập, proxy và **vân tay (fingerprint) riêng biệt** như một thiết bị độc lập — phù hợp để quản lý nhiều tài khoản mạng xã hội, MMO, thương mại điện tử, tiếp thị liên kết và mọi công việc cần chạy song song nhiều danh tính mà không bị liên kết với nhau.
@@ -35,6 +45,31 @@ Khác với các công cụ dựng trên Electron, RustLogin được viết **h
 | 🖥️ **Đa nền tảng** | Một sản phẩm cho Windows (x64 & ARM64), macOS (Apple Silicon & Intel) và Linux. |
 | 🔌 **Mở cho tích hợp** | Local REST API + chế độ headless để chạy trên VPS, và MCP Server để AI CLI điều khiển trực tiếp. |
 | 🔄 **Tự cập nhật an toàn** | Cập nhật trong app qua GitHub Releases, xác thực **SHA-256** trước khi cài. |
+
+---
+
+## Giao diện
+
+<sub>Ảnh chụp thực tế từ ứng dụng (v0.1.1). Tên hồ sơ, proxy, tài khoản và các thông tin cá nhân đã được làm mờ.</sub>
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="docs/screenshots/profiles.png"><img src="docs/screenshots/profiles.png" alt="Quản lý hàng trăm hồ sơ: lọc nhóm, trạng thái, nhân Chromium"></a><br><sub>Quản lý hàng trăm hồ sơ: lọc nhóm, trạng thái, nhân Chromium</sub></td>
+<td width="50%" align="center"><a href="docs/screenshots/create-profile.png"><img src="docs/screenshots/create-profile.png" alt="Tạo hồ sơ với vân tay chống phát hiện và xem trước"></a><br><sub>Tạo hồ sơ với vân tay chống phát hiện và xem trước</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/screenshots/workflow-editor.png"><img src="docs/screenshots/workflow-editor.png" alt="Workflow Studio: kéo-thả khối, chỉnh thuộc tính từng khối"></a><br><sub>Workflow Studio: kéo-thả khối, chỉnh thuộc tính từng khối</sub></td>
+<td width="50%" align="center"><a href="docs/screenshots/workflows.png"><img src="docs/screenshots/workflows.png" alt="Thư viện quy trình: chạy, sửa, xuất, mã hoá"></a><br><sub>Thư viện quy trình: chạy, sửa, xuất, mã hoá</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/screenshots/proxies.png"><img src="docs/screenshots/proxies.png" alt="Kho proxy: nhập hàng loạt, check live, proxy xoay, IPv6"></a><br><sub>Kho proxy: nhập hàng loạt, check live, proxy xoay, IPv6</sub></td>
+<td width="50%" align="center"><a href="docs/screenshots/store.png"><img src="docs/screenshots/store.png" alt="Cửa hàng kịch bản mẫu, cài bằng một cú nhấp"></a><br><sub>Cửa hàng kịch bản mẫu, cài bằng một cú nhấp</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/screenshots/settings-core.png"><img src="docs/screenshots/settings-core.png" alt="Quản lý nhân Chromium, tải lại nhân trong một nút"></a><br><sub>Quản lý nhân Chromium, tải lại nhân trong một nút</sub></td>
+<td width="50%" align="center"><a href="docs/screenshots/api-docs.png"><img src="docs/screenshots/api-docs.png" alt="Local API v1/v2 kèm playground thử trực tiếp"></a><br><sub>Local API v1/v2 kèm playground thử trực tiếp</sub></td>
+</tr>
+</table>
 
 ---
 
