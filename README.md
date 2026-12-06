@@ -198,6 +198,11 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.4`
+- **API, MCP & Lịch hẹn tuân thủ bố cục cửa sổ Cài đặt**: khi chạy Workflow qua Local API (`POST /api/v1/workflows/:id/run`, `POST /api/scripts/execute/:id`), MCP (`workflow_run`, `workflow_test`), Lịch hẹn hoặc mở hàng loạt (`batch-start`) mà không truyền cấu hình cửa sổ riêng, trình duyệt tự kế thừa đúng lưới chia cột, tỷ lệ thu phóng và khoảng cách đã lưu trong Cài đặt.
+- **Giao diện Cài đặt thu gọn thông minh & nhớ trạng thái**: gộp **Ngôn ngữ** và **Khởi động cùng Windows** chung 1 hàng 2 cột gọn gàng; toàn bộ thẻ cấu hình có thể thu gọn và tự ghi nhớ trạng thái; **MCP Server**, **Cập nhật ứng dụng** và **Nhập dữ liệu `.gemlogin`** tự thu gọn mặc định (chỉ tự mở khi bật MCP hoặc khi có bản cập nhật mới).
+- **Bản quyền gọn gàng & Bảng giá tích hợp**: sau khi kích hoạt key sẽ tự ẩn ô nhập key và mã máy (chỉ giữ thời hạn & nút hủy kích hoạt); tích hợp bảng giá bản quyền (`199k/tháng` · `499k/năm` · `999k lifetime`) trực tiếp trong mục Bản quyền (tự ẩn khi đang dùng gói Vĩnh viễn) và chuyển mục Liên hệ & Hỗ trợ (`Zalo: 0977091190` · `me@vutn.net`) xuống phần Thông tin cuối trang.
+
 ### `v0.1.3`
 - **Sửa chia cột cửa sổ trình duyệt (Grid Layout)**: khôi phục đúng chiều cao đầy đủ cho lưới chia cột (`3×1`, `2×1`...), tự gỡ trạng thái phóng to cũ trong `Preferences` và tách 2 bước `Browser.setWindowBounds` qua CDP để cửa sổ từng phóng to vẫn vào đúng cột; đồng bộ chung bộ đếm ô lưới giữa mở đơn lẻ, mở hàng loạt, sắp xếp cửa sổ và chạy Workflow.
 - **Loại bỏ các gói Extension mặc định**: gỡ hoàn toàn 4 tiện ích mặc định cũ từ GemLogin (`Google Translate`, `CRX Extractor`, `Cookie-Editor`, `MetaMask`), tự dọn sạch khi khởi động mà vẫn giữ nguyên tiện ích do người dùng tự cài.
@@ -207,7 +212,7 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 ### `v0.1.2`
 - **Nhân RustChromium 159 `antidetect-v5` (Windows x64 & ARM64)**: nâng cấp toàn diện chống phát hiện vân tay 5 hệ điều hành (Windows / macOS / Linux / Android / iOS) — đồng bộ Canvas AA, WebGL/ANGLE shader & context params, WebGPU limits, bộ lọc Font theo OS, Audio noise deterministic, khung cửa sổ & taskbar (`outerWidth/outerHeight` khớp lưới Grid không lộ chênh lệch màn hình), trạng thái quyền Geolocation theo phiên và dọn dẹp IP WebRTC khi chạy không proxy; vượt kiểm tra `iphey`, `pixelscan` và các cổng thương mại điện tử khắt khe. Phát hành đồng bộ cả bản **Windows x64** và **Windows ARM64** native.
 - **Tự động hóa CDP ẩn danh (Isolated World)**: thực thi script, chọn phần tử (Pick Element) và thao tác DOM trong môi trường cách ly (`Page.createIsolatedWorld`), không để lộ dấu vết `Runtime.enable` trên trang chính.
-- **Hộp thoại xác nhận cập nhật kèm Changelog trực tiếp**: khi bấm cập nhật ở thanh trên cùng hoặc trong Cài đặt, ứng dụng hiển thị đầy đủ nội dung thay đổi của phiên bản mới từ GitHub Releases để xem trước và xác nhận trước khi tải & cài đặt; bổ sung thông tin liên hệ hỗ trợ nhanh (`me@vutn.net` · `fb.com/bunhin`).
+- **Hộp thoại xác nhận cập nhật kèm Changelog trực tiếp**: khi bấm cập nhật ở thanh trên cùng hoặc trong Cài đặt, ứng dụng hiển thị đầy đủ nội dung thay đổi của phiên bản mới từ GitHub Releases để xem trước và xác nhận trước khi tải & cài đặt; bổ sung thông tin liên hệ hỗ trợ nhanh (`me@vutn.net` · `Zalo: 0977091190`).
 - **Hiệu năng, Bảo mật & Workflow**: phân trang danh sách hồ sơ mượt với 500+ hồ sơ, thanh theo dõi tiến trình Workflow đang chạy trực tiếp, sửa kéo-thả & nối nhánh nhiều đầu ra trong Workflow Studio, đồng thời gia cố bảo mật cho Local API, MCP Server và kho lưu trữ.
 
 ### `v0.1.1`
