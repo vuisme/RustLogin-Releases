@@ -198,6 +198,12 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.3`
+- **Sửa chia cột cửa sổ trình duyệt (Grid Layout)**: khôi phục đúng chiều cao đầy đủ cho lưới chia cột (`3×1`, `2×1`...), tự gỡ trạng thái phóng to cũ trong `Preferences` và tách 2 bước `Browser.setWindowBounds` qua CDP để cửa sổ từng phóng to vẫn vào đúng cột; đồng bộ chung bộ đếm ô lưới giữa mở đơn lẻ, mở hàng loạt, sắp xếp cửa sổ và chạy Workflow.
+- **Loại bỏ các gói Extension mặc định**: gỡ hoàn toàn 4 tiện ích mặc định cũ từ GemLogin (`Google Translate`, `CRX Extractor`, `Cookie-Editor`, `MetaMask`), tự dọn sạch khi khởi động mà vẫn giữ nguyên tiện ích do người dùng tự cài.
+- **Giao diện Cài đặt toàn màn hình**: gỡ giới hạn chiều rộng `1040px` để toàn bộ thẻ trong trang Cài đặt tự giãn đầy khung khi phóng to cửa sổ ứng dụng.
+- **Tối ưu tốc độ build đa nền tảng**: bổ sung bộ nhớ đệm biên dịch Rust (`rust-cache`) cho hệ thống phát hành tự động.
+
 ### `v0.1.2`
 - **Nhân RustChromium 159 `antidetect-v5` (Windows x64 & ARM64)**: nâng cấp toàn diện chống phát hiện vân tay 5 hệ điều hành (Windows / macOS / Linux / Android / iOS) — đồng bộ Canvas AA, WebGL/ANGLE shader & context params, WebGPU limits, bộ lọc Font theo OS, Audio noise deterministic, khung cửa sổ & taskbar (`outerWidth/outerHeight` khớp lưới Grid không lộ chênh lệch màn hình), trạng thái quyền Geolocation theo phiên và dọn dẹp IP WebRTC khi chạy không proxy; vượt kiểm tra `iphey`, `pixelscan` và các cổng thương mại điện tử khắt khe. Phát hành đồng bộ cả bản **Windows x64** và **Windows ARM64** native.
 - **Tự động hóa CDP ẩn danh (Isolated World)**: thực thi script, chọn phần tử (Pick Element) và thao tác DOM trong môi trường cách ly (`Page.createIsolatedWorld`), không để lộ dấu vết `Runtime.enable` trên trang chính.
