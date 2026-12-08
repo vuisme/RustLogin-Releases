@@ -198,6 +198,12 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.6`
+- **Sao lưu & Khôi phục Toàn bộ hệ thống 1 File (`.rlbak` — Backup All)**: đổi mục nhập dữ liệu cũ trong Cài đặt thành trung tâm **Sao lưu & Khôi phục dữ liệu**; bổ sung tính năng **Sao lưu toàn bộ (1 File)** đóng gói toàn bộ CSDL, Quy trình (Workflows), tất cả Hồ sơ + thư mục Session/Cookie, Nhóm, Kho Proxy, Gói Node (Packages), Biến toàn cục, Bảng dữ liệu, Lịch chạy và Tiện ích mở rộng vào **1 tệp `.rlbak` duy nhất** — mang sang máy mới chỉ cần chọn tệp đó để khôi phục toàn bộ dữ liệu (hỗ trợ cả gộp an toàn lẫn khôi phục nguyên bản 1:1).
+- **Thanh trạng thái Processing thời gian thực**: bổ sung bảng theo dõi tiến độ trực tiếp (`%`, giai đoạn hiện tại, hồ sơ đang xử lý, số tệp, dung lượng MB và thời gian chạy, hỗ trợ thu gọn xuống góc màn hình) cho toàn bộ tiến trình Sao lưu toàn bộ, Khôi phục toàn bộ, Sao lưu/Khôi phục hồ sơ và Chuyển dữ liệu từ GemLogin.
+- **Nút riêng "Nhập từ nền tảng khác..."**: mở hộp thoại chọn nền tảng nguồn (**GemLogin `.gemlogin`**) với 2 chế độ **Sao chép toàn bộ độc lập** hoặc **Đồng bộ nhanh CSDL & Quy trình**.
+- **Chọn nhanh loại Proxy / SOCKS kèm Demo & Tooltip hướng dẫn**: hỗ trợ chọn nhanh `SOCKS5`, `HTTP`, `HTTPS`, `SOCKS4` tự điền mẫu chuẩn tại màn hình Tạo/Sửa Hồ sơ và Gán Proxy hàng loạt, bổ sung hệ thống chú giải hướng dẫn chi tiết, khắc phục lỗi trang trắng màn hình Tạo Hồ sơ ở bản phát hành và tinh gọn gói cài đặt.
+
 ### `v0.1.5`
 - **Workflow Studio thế hệ mới (103/103 Blocks)**: nâng cấp toàn diện giao diện cấu hình từng block — cửa sổ soạn mã lớn `CodeEditorModal` hỗ trợ format & highlight cho JavaScript / JSON / HTML / CSS (kèm Preload Scripts & helper `NextBlock`, `SetVariable`, `RefData`), chèn biến & cột bảng nhanh (`VariableDataPicker`, `ExprInput`), trình dựng điều kiện trực quan (`conditions`, `while-loop`), trình thiết lập `Insert Data`, `Data Mapping`, `HTTP Request`, ghi tổ hợp phím trực tiếp và 153 thiết bị chuẩn Puppeteer cho block `emulate`.
 - **Thanh công cụ Workflow Studio tinh gọn & tự co giãn**: đưa bộ chọn Profile có tìm kiếm nhanh ra thanh công cụ dùng chung cho Chạy, Pick Element và Verify Selector (bỏ chọn lặp lại trong từng node); hợp nhất nút **Chạy (`Chạy | ▾`)** hỗ trợ chạy ngay 1 luồng kèm Live Log hoặc chạy hàng loạt đa luồng; tự chuyển các nút `Dữ liệu`, `AI tạo luồng`, `Logs`, `Export` sang icon khi thu hẹp cửa sổ.
