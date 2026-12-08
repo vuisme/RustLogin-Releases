@@ -198,6 +198,11 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.5`
+- **Workflow Studio thế hệ mới (103/103 Blocks)**: nâng cấp toàn diện giao diện cấu hình từng block — cửa sổ soạn mã lớn `CodeEditorModal` hỗ trợ format & highlight cho JavaScript / JSON / HTML / CSS (kèm Preload Scripts & helper `NextBlock`, `SetVariable`, `RefData`), chèn biến & cột bảng nhanh (`VariableDataPicker`, `ExprInput`), trình dựng điều kiện trực quan (`conditions`, `while-loop`), trình thiết lập `Insert Data`, `Data Mapping`, `HTTP Request`, ghi tổ hợp phím trực tiếp và 153 thiết bị chuẩn Puppeteer cho block `emulate`.
+- **Thanh công cụ Workflow Studio tinh gọn & tự co giãn**: đưa bộ chọn Profile có tìm kiếm nhanh ra thanh công cụ dùng chung cho Chạy, Pick Element và Verify Selector (bỏ chọn lặp lại trong từng node); hợp nhất nút **Chạy (`Chạy | ▾`)** hỗ trợ chạy ngay 1 luồng kèm Live Log hoặc chạy hàng loạt đa luồng; tự chuyển các nút `Dữ liệu`, `AI tạo luồng`, `Logs`, `Export` sang icon khi thu hẹp cửa sổ.
+- **Lọc đa nhóm Hồ sơ & Đồng bộ 100% Dropdown**: Quản lý hồ sơ, Chạy hàng loạt và Lịch chạy cho phép chọn đồng thời nhiều nhóm (gồm cả `Chưa phân nhóm`) kèm đếm số lượng và lọc tức thì (`GET /api/v1/profiles?groupId=noGroup,1,2`); đồng bộ toàn bộ dropdown trên toàn ứng dụng sang giao diện tối giản thống nhất, tích hợp tìm kiếm nhanh cho mọi danh sách dài (Workflow, Nhóm, Timezone, GPU Preset, Độ phân giải, Nhân Chromium, Cột bảng, Vòng lặp & Block đích, Sự kiện DOM, Toán tử điều kiện) và chọn nhiều luồng cần dừng trong `workflow-state`.
+
 ### `v0.1.4`
 - **API, MCP & Lịch hẹn tuân thủ bố cục cửa sổ Cài đặt**: khi chạy Workflow qua Local API (`POST /api/v1/workflows/:id/run`, `POST /api/scripts/execute/:id`), MCP (`workflow_run`, `workflow_test`), Lịch hẹn hoặc mở hàng loạt (`batch-start`) mà không truyền cấu hình cửa sổ riêng, trình duyệt tự kế thừa đúng lưới chia cột, tỷ lệ thu phóng và khoảng cách đã lưu trong Cài đặt.
 - **Giao diện Cài đặt thu gọn thông minh & nhớ trạng thái**: gộp **Ngôn ngữ** và **Khởi động cùng Windows** chung 1 hàng 2 cột gọn gàng; toàn bộ thẻ cấu hình có thể thu gọn và tự ghi nhớ trạng thái; **MCP Server**, **Cập nhật ứng dụng** và **Nhập dữ liệu `.gemlogin`** tự thu gọn mặc định (chỉ tự mở khi bật MCP hoặc khi có bản cập nhật mới).
