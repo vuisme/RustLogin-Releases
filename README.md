@@ -112,12 +112,14 @@ Khác với các công cụ dựng trên Electron, RustLogin được viết **h
 - Hoạt động trên Windows, macOS và Linux; kèm chế độ **Batch Actions qua CDP** để mở URL / click / gõ text đồng loạt.
 
 ### 5. Local REST API & chế độ Headless
-- Lắng nghe tại `http://127.0.0.1:1010`, gọi được từ Python / Node / Go / curl.
-- Chạy không cần giao diện (`--standalone --no-gui`) để làm node automation trên VPS/server.
+- Mặc định lắng nghe cục bộ trên `http://127.0.0.1:1010` (`apiAllowExternal = false`; bật truy cập LAN trong **Cài đặt** khi cần), gọi được từ Python / Node / Go / curl.
+- Bắt buộc xác thực `Authorization: Bearer <API_KEY>` trên toàn bộ `/api/*`, whitelist chặt tham số khởi chạy Chromium, tách riêng các thao tác quản trị chỉ cho phép từ Desktop UI.
+- Chạy không cần giao diện (`--standalone --no-gui --host 127.0.0.1`) để làm node automation trên VPS/server.
 
 ### 6. MCP Server cho AI CLI
-- Kết nối trực tiếp với các AI CLI (Claude Code, Codex, Gemini CLI, Cursor) qua MCP để điều khiển hồ sơ và dựng workflow, tiết kiệm token.
-- Có tài liệu đầy đủ các khối workflow để AI agent tự sinh kịch bản.
+- Kết nối trực tiếp với các AI CLI (Claude Code, Codex, Gemini CLI, Cursor) qua MCP (`Authorization: Bearer <MCP_TOKEN>`) để điều khiển hồ sơ và tạo/sửa/chạy thử workflow an toàn (chặn các khối shell hệ thống).
+- Proxy CDP (`/cdp/<id>/...`) mặc định tắt, yêu cầu mức quyền `full` và xác thực qua header `Authorization: Bearer` (không chấp nhận `?token=` trên URL).
+- Có tài liệu đầy đủ các khối workflow kèm quy tắc sandbox tệp/URL để AI agent tự sinh kịch bản chuẩn xác.
 
 ### 7. Tự động cập nhật
 - Kiểm tra & tải bản mới ngay trong app từ GitHub Releases, **xác thực SHA-256** trước khi cài, chọn đúng bộ cài theo hệ điều hành/kiến trúc.
@@ -177,26 +179,38 @@ Tải bộ cài tương ứng với máy tại trang **[Releases](https://github
 3. **Tạo workflow**: **Quy Trình → Tạo mới** (hoặc nhập `.rustlogin` / `.json` / `.gemlogin`), dùng **Pick Element** để lấy selector, chạy thử rồi gán chạy hàng loạt.
 4. **Đồng bộ**: mở các hồ sơ → tab **Đồng Bộ** → chọn Master + Slave → **Bắt đầu**.
 
-Ví dụ gọi Local API:
+Ví dụ gọi Local API (lấy `API_KEY` trong **Cài đặt → Bố cục & Bảo mật**):
 ```bash
+export RUSTLOGIN_API_TOKEN="rlk_..."
+
 # Mở hồ sơ ID 1
-curl -s -X POST http://127.0.0.1:1010/api/v1/profiles/1/start
+curl -s -X POST http://127.0.0.1:1010/api/v1/profiles/1/start \
+  -H "Authorization: Bearer $RUSTLOGIN_API_TOKEN"
 
 # Đóng hồ sơ ID 1
-curl -s -X POST http://127.0.0.1:1010/api/v1/profiles/1/stop
+curl -s -X POST http://127.0.0.1:1010/api/v1/profiles/1/stop \
+  -H "Authorization: Bearer $RUSTLOGIN_API_TOKEN"
 
 # Chạy workflow (lấy id từ GET /api/v1/workflows) trên hồ sơ ID 1, useProxy=none = IP trực tiếp
 curl -s -X POST http://127.0.0.1:1010/api/v1/workflows/<workflowId>/run \
+  -H "Authorization: Bearer $RUSTLOGIN_API_TOKEN" \
   -H "Content-Type: application/json" -d '{"profileIds":[1],"useProxy":"none"}'
 ```
 
-Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShell, mã lỗi) nằm ngay trong ứng dụng, mục **Tài Liệu API**.
+Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShell, mã lỗi và đánh dấu endpoint chỉ Desktop UI) nằm ngay trong ứng dụng, mục **Tài Liệu API**.
 
-Đặc tả **OpenAPI 3.1**: `http://127.0.0.1:1010/api/v1/openapi.json` (công khai, không cần xác thực) - gửi link này cho AI Agent (ChatGPT, Claude, Cursor...) để nó đọc toàn bộ API.
+Đặc tả **OpenAPI 3.1**: `GET http://127.0.0.1:1010/api/v1/openapi.json` (kèm header `Authorization: Bearer <API_KEY>`) để AI Agent (ChatGPT, Claude, Cursor...) đọc toàn bộ schema API.
 
 ---
 
 ## Lịch sử phiên bản (Changelog)
+
+### `v0.1.9`
+- **Nhân bản Hồ sơ giữ nguyên Cookie & phiên đăng nhập**: nhân bản trình duyệt nay sao chép trọn vẹn Cookie, Local Storage, IndexedDB, Login Data, Preferences và giữ đồng nhất thông số OS/User-Agent/GPU giúp giữ nguyên phiên đăng nhập không bị đăng xuất lại (hỗ trợ cả trích xuất live cookie khi hồ sơ nguồn đang mở).
+- **Thanh công cụ Hồ sơ 1 hàng tinh gọn & gom nhóm thao tác**: đưa toàn bộ cụm thao tác khi chọn hồ sơ (`Mở`, `Đóng`, `Chạy`, menu gom nhóm `Tác vụ`, nút `Xóa`) lên cùng một hàng với menu hợp nhất **Hiển thị & Sắp xếp** (Sắp xếp danh sách + Cột hiển thị + Sắp xếp cửa sổ Grid), `Khôi phục` và `Tạo Hồ Sơ`; tự thu gọn sang icon khi cửa sổ hẹp để nút **Xóa** luôn nằm sẵn trong tầm mắt mà không cần cuộn ngang, kèm menu `...` nhanh trên từng dòng hồ sơ.
+- **Nhân bản Quy trình**: bổ sung chức năng **Nhân bản** ngay trong danh sách Quy trình và trên thanh công cụ trình dựng luồng trực quan (Visual Flow Studio).
+- **Sửa lỗi macOS — Xóa hồ sơ & Tắt nóng trình duyệt**: thay toàn bộ hộp thoại xác nhận hệ thống bằng hộp thoại nội bộ Carbon Minimalist (khắc phục lỗi không xóa được hồ sơ/quy trình trên macOS); tự động nhận diện trình duyệt tắt nóng hoặc đóng toàn bộ cửa sổ trên macOS để chuyển nút **Đóng → Mở** ngay lập tức.
+- **Gia cố bảo mật & Cập nhật tài liệu**: hoàn thiện bảo mật Local API/MCP/Workflow Sandbox/CSP, đồng bộ đầy đủ hướng dẫn 103 khối lệnh (Blocks) & OpenAPI 3.1, và tinh gọn thông tin liên hệ chỉ hiển thị Email hỗ trợ (`me@vutn.net`).
 
 ### `v0.1.6`
 - **Sao lưu & Khôi phục Toàn bộ hệ thống 1 File (`.rlbak` — Backup All)**: đổi mục nhập dữ liệu cũ trong Cài đặt thành trung tâm **Sao lưu & Khôi phục dữ liệu**; bổ sung tính năng **Sao lưu toàn bộ (1 File)** đóng gói toàn bộ CSDL, Quy trình (Workflows), tất cả Hồ sơ + thư mục Session/Cookie, Nhóm, Kho Proxy, Gói Node (Packages), Biến toàn cục, Bảng dữ liệu, Lịch chạy và Tiện ích mở rộng vào **1 tệp `.rlbak` duy nhất** — mang sang máy mới chỉ cần chọn tệp đó để khôi phục toàn bộ dữ liệu (hỗ trợ cả gộp an toàn lẫn khôi phục nguyên bản 1:1).
@@ -212,7 +226,7 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 ### `v0.1.4`
 - **API, MCP & Lịch hẹn tuân thủ bố cục cửa sổ Cài đặt**: khi chạy Workflow qua Local API (`POST /api/v1/workflows/:id/run`, `POST /api/scripts/execute/:id`), MCP (`workflow_run`, `workflow_test`), Lịch hẹn hoặc mở hàng loạt (`batch-start`) mà không truyền cấu hình cửa sổ riêng, trình duyệt tự kế thừa đúng lưới chia cột, tỷ lệ thu phóng và khoảng cách đã lưu trong Cài đặt.
 - **Giao diện Cài đặt thu gọn thông minh & nhớ trạng thái**: gộp **Ngôn ngữ** và **Khởi động cùng Windows** chung 1 hàng 2 cột gọn gàng; toàn bộ thẻ cấu hình có thể thu gọn và tự ghi nhớ trạng thái; **MCP Server**, **Cập nhật ứng dụng** và **Nhập dữ liệu `.gemlogin`** tự thu gọn mặc định (chỉ tự mở khi bật MCP hoặc khi có bản cập nhật mới).
-- **Bản quyền gọn gàng & Bảng giá tích hợp**: sau khi kích hoạt key sẽ tự ẩn ô nhập key và mã máy (chỉ giữ thời hạn & nút hủy kích hoạt); tích hợp bảng giá bản quyền (`199k/tháng` · `499k/năm` · `999k lifetime`) trực tiếp trong mục Bản quyền (tự ẩn khi đang dùng gói Vĩnh viễn) và chuyển mục Liên hệ & Hỗ trợ (`Zalo: 0977091190` · `me@vutn.net`) xuống phần Thông tin cuối trang.
+- **Bản quyền gọn gàng & Bảng giá tích hợp**: sau khi kích hoạt key sẽ tự ẩn ô nhập key và mã máy (chỉ giữ thời hạn & nút hủy kích hoạt); tích hợp bảng giá bản quyền (`199k/tháng` · `499k/năm` · `999k lifetime`) trực tiếp trong mục Bản quyền (tự ẩn khi đang dùng gói Vĩnh viễn) và chuyển mục Liên hệ & Hỗ trợ (`me@vutn.net`) xuống phần Thông tin cuối trang.
 
 ### `v0.1.3`
 - **Sửa chia cột cửa sổ trình duyệt (Grid Layout)**: khôi phục đúng chiều cao đầy đủ cho lưới chia cột (`3×1`, `2×1`...), tự gỡ trạng thái phóng to cũ trong `Preferences` và tách 2 bước `Browser.setWindowBounds` qua CDP để cửa sổ từng phóng to vẫn vào đúng cột; đồng bộ chung bộ đếm ô lưới giữa mở đơn lẻ, mở hàng loạt, sắp xếp cửa sổ và chạy Workflow.
@@ -223,7 +237,7 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 ### `v0.1.2`
 - **Nhân RustChromium 159 `antidetect-v5` (Windows x64 & ARM64)**: nâng cấp toàn diện chống phát hiện vân tay 5 hệ điều hành (Windows / macOS / Linux / Android / iOS) — đồng bộ Canvas AA, WebGL/ANGLE shader & context params, WebGPU limits, bộ lọc Font theo OS, Audio noise deterministic, khung cửa sổ & taskbar (`outerWidth/outerHeight` khớp lưới Grid không lộ chênh lệch màn hình), trạng thái quyền Geolocation theo phiên và dọn dẹp IP WebRTC khi chạy không proxy; vượt kiểm tra `iphey`, `pixelscan` và các cổng thương mại điện tử khắt khe. Phát hành đồng bộ cả bản **Windows x64** và **Windows ARM64** native.
 - **Tự động hóa CDP ẩn danh (Isolated World)**: thực thi script, chọn phần tử (Pick Element) và thao tác DOM trong môi trường cách ly (`Page.createIsolatedWorld`), không để lộ dấu vết `Runtime.enable` trên trang chính.
-- **Hộp thoại xác nhận cập nhật kèm Changelog trực tiếp**: khi bấm cập nhật ở thanh trên cùng hoặc trong Cài đặt, ứng dụng hiển thị đầy đủ nội dung thay đổi của phiên bản mới từ GitHub Releases để xem trước và xác nhận trước khi tải & cài đặt; bổ sung thông tin liên hệ hỗ trợ nhanh (`me@vutn.net` · `Zalo: 0977091190`).
+- **Hộp thoại xác nhận cập nhật kèm Changelog trực tiếp**: khi bấm cập nhật ở thanh trên cùng hoặc trong Cài đặt, ứng dụng hiển thị đầy đủ nội dung thay đổi của phiên bản mới từ GitHub Releases để xem trước và xác nhận trước khi tải & cài đặt; bổ sung thông tin liên hệ hỗ trợ nhanh (`me@vutn.net`).
 - **Hiệu năng, Bảo mật & Workflow**: phân trang danh sách hồ sơ mượt với 500+ hồ sơ, thanh theo dõi tiến trình Workflow đang chạy trực tiếp, sửa kéo-thả & nối nhánh nhiều đầu ra trong Workflow Studio, đồng thời gia cố bảo mật cho Local API, MCP Server và kho lưu trữ.
 
 ### `v0.1.1`
